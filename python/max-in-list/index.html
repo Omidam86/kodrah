@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>بزرگ‌ترین عدد در لیست | تمرین پایتون | کدراه</title>
+<meta name="description" content="پیدا کردن بزرگ‌ترین عدد یک لیست بدون max() — تمرین پایتون سطح متوسط با راه‌حل کامل.">
+<meta name="author" content="کدراه">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#003049">
+<link rel="canonical" href="https://kodrah.ir/python/max-in-list/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="کدراه">
+<meta property="og:title" content="بزرگ‌ترین عدد در لیست | تمرین پایتون | کدراه">
+<meta property="og:description" content="پیدا کردن بزرگ‌ترین عدد یک لیست بدون max() — تمرین پایتون سطح متوسط با راه‌حل کامل.">
+<meta property="og:url" content="https://kodrah.ir/python/max-in-list/">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:image" content="https://kodrah.ir/favicon-96x96.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بزرگ‌ترین عدد در لیست | تمرین پایتون | کدراه">
+<meta name="twitter:description" content="پیدا کردن بزرگ‌ترین عدد یک لیست بدون max() — تمرین پایتون سطح متوسط با راه‌حل کامل.">
+<meta name="twitter:image" content="https://kodrah.ir/favicon-96x96.png">
+
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="کدراه">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "بزرگ‌ترین عدد در لیست",
+  "description": "پیدا کردن بزرگ‌ترین عدد یک لیست بدون max()",
+  "inLanguage": "fa-IR",
+  "learningResourceType": "Exercise",
+  "educationalLevel": "متوسط",
+  "teaches": "لیست‌ها",
+  "provider": {
+    "@type": "Organization",
+    "name": "کدراه",
+    "url": "https://kodrah.ir/"
+  }
+}
+</script>
+</head><body>
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="logo" aria-label="کدراه — صفحه اصلی">
+      <img src="/favicon.svg" alt="لوگو کدراه" class="logo-img" width="30" height="30">
+      <span>کدراه</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="nav" id="main-nav" aria-label="منوی اصلی">
+      <a href="/">خانه</a>
+      <a href="/roadmaps/">نقشه راه‌ها</a>
+      <a href="/python/" class="active" aria-current="page">تمرین پایتون</a>
+      <a href="/collab/">همکاری</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span>/</span>
+      <a href="/python/">تمرین پایتون</a><span>/</span>
+      <span>بزرگ‌ترین عدد در لیست</span>
+    </nav>
+
+    <header class="exercise-header">
+      <div class="course-badges">
+        <span class="badge">متوسط</span>
+        <span class="badge badge-blue">لیست‌ها</span>
+      </div>
+      <h1>🏆 بزرگ‌ترین عدد در لیست</h1>
+      <p>پیدا کردن بزرگ‌ترین عدد یک لیست بدون max()</p>
+    </header>
+
+    <section class="exercise-block">
+      <h2>صورت مسئله</h2>
+      <p>بدون استفاده از تابع max()، بزرگ‌ترین عدد یک لیست را پیدا کن.<br><br>لیست را می‌توانی مستقیماً در کد بنویسی.</p>
+    </section>
+
+    <section class="exercise-block">
+      <h2>نمونه ورودی و خروجی</h2>
+      <div class="io-row">
+        <div class="io-box">
+          <span class="io-label">ورودی نمونه</span>
+          <div class="io-value">لیست: [3, 7, 2, 9, 5]</div>
+        </div>
+        <div class="io-box">
+          <span class="io-label">خروجی مطلوب</span>
+          <div class="io-value">بزرگ‌ترین: 9</div>
+        </div>
+      </div>
+    </section>
+      <section class="exercise-block">
+        <h2>راهنمایی</h2>
+        <ol class="hints-list">
+          <li>اولین عضو لیست را فرض کن بزرگ‌ترین است</li>
+          <li>در حلقه، اگر عدد بزرگ‌تری دیدی جایگزین کن</li>
+        </ol>
+      </section>
+
+    <button class="btn btn-primary solution-toggle" type="button" id="solution-toggle">
+      🔒 نمایش راه‌حل — قبلش خودت تلاش کن!
+    </button>
+
+    <div class="solution-wrapper" id="solution-wrapper">
+      <section class="exercise-block">
+        <h2>راه‌حل کامل</h2>
+        <div class="code-wrapper">
+          <button class="code-copy" type="button" id="copy-solution">کپی کد</button>
+          <pre class="code-block"><code id="solution-code">nums = [3, 7, 2, 9, 5]
+
+largest = nums[0]
+for n in nums:
+    if n &gt; largest:
+        largest = n
+
+print(f&quot;بزرگ‌ترین: {largest}&quot;)</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <div class="exercise-back">
+      <a href="/python/" class="btn btn-secondary">← بازگشت به لیست تمرین‌ها</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>کدراه © ۱۴۰۵</span>
+    <a href="/roadmaps/">نقشه راه‌ها</a>
+    <a href="/python/">تمرین پایتون</a>
+    <a href="/collab/">همکاری</a>
+    <a href="/sitemap.html">نقشه سایت</a>
+  </div>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
