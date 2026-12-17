@@ -1,20 +1,94 @@
 /* ==========================================================
    KODRAH — Lightweight Shared Script
-   Handles: Mobile Nav, Python Filter, Solution Toggle & Copy,
+   Handles: Theme Toggle (Light/Dark + System Sync), Mobile Nav,
+            Python Filter, Solution Toggle & Copy,
             Telegram Order/Collab Modal & Toast
    ========================================================== */
 (function () {
   'use strict';
 
   var TELEGRAM_URL = 'https://t.me/omix777';
+  var THEME_KEY = 'kodrah-theme';
+
+  // ============ THEME (LIGHT / DARK) ============
+  var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function getPreferredTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (e) {}
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  function applyTheme(theme, persist) {
+    var next = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    if (themeMeta) {
+      themeMeta.setAttribute('content', next === 'dark' ? '#0b1120' : '#0a4d5c');
+    }
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      var label = next === 'dark' ? 'تغییر به تم روشن' : 'تغییر به تم تیره';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+      toggle.setAttribute('aria-pressed', String(next === 'dark'));
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {}
+    }
+  }
+
+  applyTheme(getPreferredTheme(), false);
+
+  var themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+      showToast(next === 'dark' ? 'تم تیره فعال شد' : 'تم روشن فعال شد');
+    });
+  }
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) {
+      var hasSaved = false;
+      try {
+        hasSaved = Boolean(localStorage.getItem(THEME_KEY));
+      } catch (err) {}
+      if (!hasSaved) applyTheme(e.matches ? 'dark' : 'light', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
 
   // ============ MOBILE NAVIGATION ============
   var navToggle = document.getElementById('nav-toggle');
   var mainNav = document.getElementById('main-nav');
+  function closeNav() {
+    if (!mainNav || !navToggle) return;
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.textContent = '☰';
+  }
   if (navToggle && mainNav) {
-    navToggle.addEventListener('click', function () {
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
       var isOpen = mainNav.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    document.addEventListener('click', function (e) {
+      if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && e.target !== navToggle) {
+        closeNav();
+      }
     });
   }
 
@@ -206,6 +280,9 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeNav();
+    }
   });
 })();
